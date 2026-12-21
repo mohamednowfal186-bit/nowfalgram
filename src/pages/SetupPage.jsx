@@ -23,7 +23,7 @@ export default function SetupPage() {
   return (
     <main className="setup-page">
       <div className="setup-card">
-        <div className="setup-brand"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></div>
+        <div className="setup-brand"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></div>
         <span className="setup-eyebrow"><span className="setup-dot" /> YOUR SPACE IS ALMOST READY</span>
         <h1>Make room for<br /><span>good moments.</span></h1>
         <p>Connect your Supabase project to turn on accounts, the feed, photo uploads, stories, and messaging.</p>

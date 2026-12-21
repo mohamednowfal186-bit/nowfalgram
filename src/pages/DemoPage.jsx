@@ -329,7 +329,7 @@ export default function DemoPage() {
     <div className="layout demo-layout">
       <aside className="sidebar demo-sidebar">
         <Link to="/" className="brand" aria-label="Back to setup">
-          <span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span>
+          <img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span>
         </Link>
         <span className="demo-sidebar-label">LOCAL DEMO</span>
         <nav className="primary-nav" aria-label="Demo navigation">
@@ -346,7 +346,7 @@ export default function DemoPage() {
       </aside>
 
       <header className="mobile-header demo-mobile-header">
-        <Link to="/" className="brand" aria-label="Back to setup"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></Link>
+        <Link to="/" className="brand" aria-label="Back to setup"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></Link>
         <span>Demo preview</span>
       </header>
 

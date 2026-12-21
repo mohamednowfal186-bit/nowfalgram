@@ -57,7 +57,7 @@ export default function AppShell() {
 
   const nav = (
     <>
-      <NavLink to="/" className="brand" aria-label="Nowfalgram home"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></NavLink>
+      <NavLink to="/" className="brand" aria-label="Nowfalgram home"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></NavLink>
       <nav className="primary-nav" aria-label="Main navigation">
         {links.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`} onClick={() => setMenuOpen(false)}>
@@ -84,7 +84,7 @@ export default function AppShell() {
       {menuOpen && <div className="mobile-menu-overlay" onClick={() => setMenuOpen(false)}><aside className="sidebar mobile-sidebar" onClick={(event) => event.stopPropagation()}><button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button>{nav}</aside></div>}
       <header className="mobile-header">
         <button className="icon-button" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={23} /></button>
-        <NavLink to="/" className="brand"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></NavLink>
+        <NavLink to="/" className="brand"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></NavLink>
         <NavLink to="/explore" className="icon-button" aria-label="Search"><Search size={22} /></NavLink>
       </header>
       <main className="main-content"><Outlet /></main>

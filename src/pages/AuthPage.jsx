@@ -36,10 +36,10 @@ export default function AuthPage() {
 
   return (
     <main className="auth-page">
-      <div className="auth-showcase"><div className="auth-showcase-content"><Link to="/" className="brand"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></Link><h1>Your people.<br /><span>Your moments.</span></h1><p>Life's better when you're in the picture.</p><div className="showcase-orbit"><div className="orbit-image orbit-one" /><div className="orbit-image orbit-two" /><div className="orbit-image orbit-three" /><div className="orbit-center">n.</div></div><span className="showcase-caption">A little corner of the internet, just for you.</span></div></div>
+      <div className="auth-showcase"><div className="auth-showcase-content"><Link to="/" className="brand"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></Link><h1>Your people.<br /><span>Your moments.</span></h1><p>Life's better when you're in the picture.</p><div className="showcase-orbit"><div className="orbit-image orbit-one" /><div className="orbit-image orbit-two" /><div className="orbit-image orbit-three" /><div className="orbit-center">n.</div></div><span className="showcase-caption">A little corner of the internet, just for you.</span></div></div>
       <section className="auth-panel"><div className="auth-form-wrap">
         {mode !== 'login' && <button className="back-button" onClick={() => setMode('login')}><ArrowLeft size={17} /> Back to sign in</button>}
-        <div className="auth-logo-mobile"><span className="brand-mark">n</span><span className="brand-word">Nowfalgram</span></div>
+        <div className="auth-logo-mobile"><img className="brand-mark" src="/insta%20fevicon.png" alt="" /><span className="brand-word">Nowfalgram</span></div>
         <h2>{mode === 'signup' ? 'Create your account' : mode === 'reset' ? 'Reset your password' : 'Welcome back'}</h2>
         <p className="auth-subtitle">{mode === 'signup' ? 'Start sharing the moments that matter.' : mode === 'reset' ? 'We’ll send you a link to get back in.' : 'Good to see you again.'}</p>
         <form className="auth-form" onSubmit={submit}>
