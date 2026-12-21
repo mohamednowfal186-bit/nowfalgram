@@ -210,33 +210,76 @@ const cinemaAccounts = [
   { username: 'timothee', avatar: '/demo/timothee.jpeg', tags: '#arthousecinema #quietframes' },
 ]
 
-const cinemaClips = [
-  { id: 'theater-entry', sourceUrl: 'https://mixkit.co/free-stock-video/entrance-of-a-theater-with-a-sign-and-a-marquee-40675/' },
-  { id: 'theater-marquee', sourceUrl: 'https://mixkit.co/free-stock-video/facade-of-a-theater-with-a-sign-and-a-luminous-40679/' },
-  { id: 'theater-canopy', sourceUrl: 'https://mixkit.co/free-stock-video/bright-and-elegant-canopy-at-the-entrance-of-a-theater-40699/' },
-  { id: 'stage-rehearsal', sourceUrl: 'https://mixkit.co/free-stock-video/two-actresses-rehearsing-in-an-empty-theater-43400/' },
-  { id: 'masked-performance', sourceUrl: 'https://mixkit.co/free-stock-video/two-women-performing-with-masks-43401/' },
-  { id: 'theater-masks', sourceUrl: 'https://mixkit.co/free-stock-video/conceptual-performance-with-masks-of-two-actresses-43411/' },
-  { id: 'cinema-camera', sourceUrl: 'https://mixkit.co/free-stock-video/professional-camera-2667/' },
-  { id: 'camera-balcony', sourceUrl: 'https://mixkit.co/free-stock-video/camera-on-a-table-2992/' },
-  { id: 'camera-recording', sourceUrl: 'https://mixkit.co/free-stock-video/professional-video-camera-on-a-tripod-recording-a-talk-1512/' },
-  { id: 'tripod-setup', sourceUrl: 'https://mixkit.co/free-stock-video/placing-a-camera-on-a-tripod-41281/' },
+const openMovies = [
+  {
+    title: 'Spring',
+    youtubeId: 'WhWc3b3KhnY',
+    durationSeconds: 464,
+    sourceUrl: 'https://studio.blender.org/projects/spring/pages/about/',
+    licenseName: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'Blender Foundation | cloud.blender.org/spring',
+  },
+  {
+    title: 'Big Buck Bunny',
+    youtubeId: 'YE7VzlLtp-4',
+    durationSeconds: 596,
+    sourceUrl: 'https://peach.blender.org/',
+    licenseName: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    attribution: 'Blender Foundation | bigbuckbunny.org',
+  },
+  {
+    title: 'Sintel',
+    youtubeId: 'eRsGyueVLvQ',
+    durationSeconds: 888,
+    sourceUrl: 'https://durian.blender.org/',
+    licenseName: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    attribution: 'Blender Foundation | sintel.org',
+  },
+  {
+    title: 'Elephants Dream',
+    youtubeId: 'TLkA0RELQ1g',
+    durationSeconds: 654,
+    sourceUrl: 'https://orange.blender.org/',
+    licenseName: 'CC BY 2.5',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/',
+    attribution: 'Blender Foundation | elephantsdream.org',
+  },
+  {
+    title: 'Sprite Fright',
+    youtubeId: '_cMxraX_5RE',
+    durationSeconds: 630,
+    sourceUrl: 'https://studio.blender.org/films/sprite-fright/',
+    licenseName: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: 'Blender Studio | Blender Foundation',
+  },
 ]
 
 export const demoReels = cinemaAccounts.flatMap((account, accountIndex) =>
   cinemaCaptionLines.map((caption, reelIndex) => {
-    const clip = cinemaClips[(reelIndex + accountIndex * 2) % cinemaClips.length]
+    const movie = openMovies[accountIndex]
+    const clipDuration = 8
+    const firstStart = 12
+    const lastStart = movie.durationSeconds - clipDuration - 12
+    const startSeconds = Math.floor(firstStart + (reelIndex * (lastStart - firstStart)) / (cinemaCaptionLines.length - 1))
 
     return {
       id: `cinema-${account.username}-${String(reelIndex + 1).padStart(2, '0')}`,
       username: account.username,
       avatar: account.avatar,
-      video: `/demo/reels/${clip.id}.mp4`,
-      poster: `/demo/reels/${clip.id}.jpg`,
+      movieTitle: movie.title,
+      youtubeId: movie.youtubeId,
+      startSeconds,
+      endSeconds: startSeconds + clipDuration,
       caption: `${caption} ${account.tags}`,
       likes: 78 + ((reelIndex * 37 + accountIndex * 83) % 920),
-      sourceUrl: clip.sourceUrl,
-      licenseUrl: 'https://mixkit.co/license/modal/videoFree/',
+      sourceUrl: movie.sourceUrl,
+      licenseName: movie.licenseName,
+      licenseUrl: movie.licenseUrl,
+      attribution: movie.attribution,
     }
   }),
 )

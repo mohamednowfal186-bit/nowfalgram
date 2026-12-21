@@ -121,7 +121,7 @@ export default function DemoPage() {
   const [messageDraft, setMessageDraft] = useState('')
   const [activeDemoChat, setActiveDemoChat] = useState('jd')
   const reelsFeedRef = useRef(null)
-  const activeReelVideoRef = useRef(null)
+  const [activeReelId, setActiveReelId] = useState(null)
   const [messages, setMessages] = useState([
     { sender: 'jd', text: 'That photo looks great!' },
     { sender: 'you', text: 'Thanks! Glad you like it.' },
@@ -134,7 +134,7 @@ export default function DemoPage() {
   const syncReelPlayback = (feed) => {
     const feedRect = feed.getBoundingClientRect()
     const cards = [...feed.querySelectorAll('.demo-reel-card')]
-    let activeVideo = null
+    let activeCard = null
     let maxVisibleRatio = 0
 
     cards.forEach((card) => {
@@ -143,24 +143,12 @@ export default function DemoPage() {
       const visibleRatio = visibleHeight / rect.height
       if (visibleRatio > maxVisibleRatio) {
         maxVisibleRatio = visibleRatio
-        activeVideo = card.querySelector('video')
+        activeCard = card
       }
     })
 
-    if (activeReelVideoRef.current === activeVideo && activeVideo && !activeVideo.paused) return
-    activeReelVideoRef.current = activeVideo
-    cards.forEach((card) => {
-      const video = card.querySelector('video')
-      if (video === activeVideo && video.paused) {
-        video.play().catch((error) => {
-          if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-            console.error(`Unable to play demo Reel: ${video.currentSrc}`, error)
-          }
-        })
-      } else if (video !== activeVideo && !video.paused) {
-        video.pause()
-      }
-    })
+    const nextActiveReelId = activeCard?.dataset.reelId ?? null
+    setActiveReelId((current) => (current === nextActiveReelId ? current : nextActiveReelId))
   }
 
   useEffect(() => {
@@ -170,8 +158,7 @@ export default function DemoPage() {
     syncReelPlayback(feed)
 
     return () => {
-      feed.querySelectorAll('video').forEach((video) => video.pause())
-      activeReelVideoRef.current = null
+      setActiveReelId(null)
     }
   }, [activeScreen])
 
@@ -435,14 +422,22 @@ export default function DemoPage() {
         {activeScreen === 'reels' && (
           <div className="demo-content">
             <div className="page-heading demo-page-heading"><span className="eyebrow">SHORT VIDEO MOMENTS</span><h1>Reels</h1><p>Watch, like, and save short clips from the local demo.</p></div>
-            <p className="demo-reel-notice">Demo clips from <a href="https://mixkit.co/free-stock-video/" target="_blank" rel="noreferrer">Mixkit</a> under its <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noreferrer">free stock video license</a>. Scroll or swipe for the next Reel.</p>
+            <p className="demo-reel-notice">Movie excerpts from five Blender Open Movies, shown as timed clips with source and Creative Commons credit. Scroll or swipe for the next Reel.</p>
             <div className="demo-reels-feed" ref={reelsFeedRef} onScroll={handleReelScroll} aria-label="Reels feed" tabIndex={0}>
               {demoReels.map((reel) => (
-                <article className="demo-reel-card" key={reel.id}>
-                  <video className="demo-reel-video" controls muted loop playsInline preload="none" poster={reel.poster} aria-label={`Demo Reel by ${reel.username}`}>
-                    <source src={reel.video} type="video/mp4" />
-                    Your browser does not support video playback.
-                  </video>
+                <article className="demo-reel-card" key={reel.id} data-reel-id={reel.id}>
+                  {activeReelId === reel.id ? (
+                    <iframe
+                      className="demo-reel-video"
+                      src={`https://www.youtube-nocookie.com/embed/${reel.youtubeId}?autoplay=1&mute=1&controls=1&loop=1&playlist=${reel.youtubeId}&start=${reel.startSeconds}&end=${reel.endSeconds}&playsinline=1&rel=0`}
+                      title={`${reel.movieTitle} clip for ${reel.username}`}
+                      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  ) : (
+                    <img className="demo-reel-video" src={`https://i.ytimg.com/vi/${reel.youtubeId}/hqdefault.jpg`} alt={`${reel.movieTitle} demo clip`} loading="lazy" />
+                  )}
                   <div className="demo-reel-actions">
                     <button className={`demo-reel-action${liked[reel.id] ? ' is-liked' : ''}`} onClick={() => toggleLike(reel.id)} aria-label={liked[reel.id] ? 'Unlike Reel' : 'Like Reel'} aria-pressed={Boolean(liked[reel.id])}>
                       <Heart size={21} fill={liked[reel.id] ? 'currentColor' : 'none'} /><span>{reel.likes + Number(Boolean(liked[reel.id]))}</span>
@@ -454,7 +449,7 @@ export default function DemoPage() {
                   <div className="demo-reel-caption">
                     <span className="demo-reel-owner"><img className="demo-avatar" src={reel.avatar} alt="" /><strong>{reel.username}</strong></span>
                     <p>{reel.caption}</p>
-                    <small><a href={reel.sourceUrl} target="_blank" rel="noreferrer">Mixkit clip source</a> · <a href={reel.licenseUrl} target="_blank" rel="noreferrer">License</a></small>
+                    <small><a href={reel.sourceUrl} target="_blank" rel="noreferrer">{reel.movieTitle}</a> · {reel.attribution} · <a href={reel.licenseUrl} target="_blank" rel="noreferrer">{reel.licenseName}</a></small>
                   </div>
                 </article>
               ))}
