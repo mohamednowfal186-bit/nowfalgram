@@ -439,7 +439,7 @@ export default function DemoPage() {
             <div className="demo-reels-feed" ref={reelsFeedRef} onScroll={handleReelScroll} aria-label="Reels feed" tabIndex={0}>
               {demoReels.map((reel) => (
                 <article className="demo-reel-card" key={reel.id}>
-                  <video className="demo-reel-video" controls muted loop playsInline preload="metadata" poster={reel.poster} aria-label={`Demo Reel by ${reel.username}`}>
+                  <video className="demo-reel-video" controls muted loop playsInline preload="none" poster={reel.poster} aria-label={`Demo Reel by ${reel.username}`}>
                     <source src={reel.video} type="video/mp4" />
                     Your browser does not support video playback.
                   </video>
